@@ -1,0 +1,119 @@
+{
+  "extName": {
+    "message": "BiliBili Dark Mode"
+  },
+  "extShortName": {
+    "message": "BiliBiliDark"
+  },
+  "extDescription": {
+    "message": "Clean Dark Mode for BiliBili.tv with 3 themes (Midnight, Soft Dim, OLED), zero flicker, and untouched video colors."
+  },
+  "popupTitle": {
+    "message": "BiliBili Dark Mode"
+  },
+  "statusOn": {
+    "message": "Active"
+  },
+  "statusAutoDark": {
+    "message": "Auto (Dark)"
+  },
+  "statusAutoLight": {
+    "message": "Auto (Light)"
+  },
+  "statusOff": {
+    "message": "Off"
+  },
+  "sectionMode": {
+    "message": "Mode"
+  },
+  "modeOn": {
+    "message": "Always On"
+  },
+  "modeAuto": {
+    "message": "System"
+  },
+  "modeOff": {
+    "message": "Off"
+  },
+  "sectionTheme": {
+    "message": "Dark Theme Style"
+  },
+  "themeHintOff": {
+    "message": "Enable dark mode to apply"
+  },
+  "themeHintAutoLight": {
+    "message": "System is in light mode"
+  },
+  "themeMidnightName": {
+    "message": "Midnight"
+  },
+  "themeMidnightDesc": {
+    "message": "Deep charcoal slate — Default"
+  },
+  "themeDimName": {
+    "message": "Soft Dim"
+  },
+  "themeDimDesc": {
+    "message": "Gentle contrast for eye comfort"
+  },
+  "themeOledName": {
+    "message": "OLED Black"
+  },
+  "themeOledDesc": {
+    "message": "Pure black for OLED displays"
+  },
+  "sectionComfort": {
+    "message": "Comfort Options"
+  },
+  "optDimMediaTitle": {
+    "message": "Dim thumbnail covers"
+  },
+  "optDimMediaDesc": {
+    "message": "Softens cover images without affecting video"
+  },
+  "optQuickToggleTitle": {
+    "message": "Header quick toggle"
+  },
+  "optQuickToggleDesc": {
+    "message": "Show dark/light button on BiliBili.tv bar"
+  },
+  "sectionLanguage": {
+    "message": "Language"
+  },
+  "langAuto": {
+    "message": "Auto"
+  },
+  "langEn": {
+    "message": "EN"
+  },
+  "langTh": {
+    "message": "ไทย"
+  },
+  "shortcutLabel": {
+    "message": "Page shortcut"
+  },
+  "btnReset": {
+    "message": "Reset"
+  },
+  "toastSaved": {
+    "message": "Saved"
+  },
+  "toastReset": {
+    "message": "Defaults restored"
+  },
+  "toastLoadError": {
+    "message": "Failed to load settings, using defaults"
+  },
+  "toastSaveError": {
+    "message": "Failed to save, please try again"
+  },
+  "headerToggleToLight": {
+    "message": "Switch to Light Mode (Alt+Shift+D)"
+  },
+  "headerToggleToDark": {
+    "message": "Switch to Dark Mode (Alt+Shift+D)"
+  },
+  "headerToggleAria": {
+    "message": "Toggle Dark/Light Mode (Alt+Shift+D)"
+  }
+}

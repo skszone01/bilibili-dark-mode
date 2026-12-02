@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-popup-theme="dark" data-theme-preset="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiliBili Dark Mode</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#12161F" stroke="#06B6F2" stroke-opacity="0.45" stroke-width="1.2" />
+            <path d="M8.5 6.8L6.2 4.3" stroke="#06B6F2" stroke-width="1.65" stroke-linecap="round" />
+            <path d="M15.5 6.8L17.8 4.3" stroke="#06B6F2" stroke-width="1.65" stroke-linecap="round" />
+            <rect x="4.6" y="7.1" width="14.8" height="11.2" rx="3.2" fill="#0B0F17" stroke="#06B6F2" stroke-width="1.6" />
+            <path d="M12.65 9.65A3.25 3.25 0 1 0 15.1 14.9A2.65 2.65 0 1 1 12.65 9.65Z" fill="#EAF8FF" />
+            <circle cx="15.35" cy="10.45" r="0.85" fill="#38D0FF" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="popupTitle">BiliBili Dark Mode</h1>
+          <span class="brand-sub">bilibili.tv</span>
+        </div>
+      </div>
+      <span id="status-pill" class="status-pill" data-state="on">Active</span>
+    </header>
+
+    <section class="section" aria-labelledby="mode-label">
+      <div class="section-head">
+        <span id="mode-label" class="section-label" data-i18n="sectionMode">Mode</span>
+      </div>
+      <div id="mode-group" class="segmented" role="radiogroup" aria-labelledby="mode-label">
+        <button type="button" class="seg-btn" role="radio" aria-checked="true" tabindex="0" data-mode="on" data-i18n="modeOn">Always On</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" tabindex="-1" data-mode="auto" data-i18n="modeAuto">System</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" tabindex="-1" data-mode="off" data-i18n="modeOff">Off</button>
+      </div>
+    </section>
+
+    <section id="theme-section" class="section theme-section" data-inactive="false" aria-labelledby="theme-label">
+      <div class="section-head">
+        <span id="theme-label" class="section-label" data-i18n="sectionTheme">Dark Theme Style</span>
+        <span id="theme-hint" class="section-hint" hidden></span>
+      </div>
+      <div id="theme-group" class="theme-list" role="radiogroup" aria-labelledby="theme-label">
+        <button type="button" class="theme-card" role="radio" aria-checked="true" tabindex="0" data-theme="midnight">
+          <span class="theme-swatch theme-swatch-midnight" aria-hidden="true"></span>
+          <span class="theme-meta">
+            <span class="theme-name" data-i18n="themeMidnightName">Midnight</span>
+            <span class="theme-desc" data-i18n="themeMidnightDesc">Deep charcoal slate — Default</span>
+          </span>
+          <span class="theme-check" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="theme-card" role="radio" aria-checked="false" tabindex="-1" data-theme="dim">
+          <span class="theme-swatch theme-swatch-dim" aria-hidden="true"></span>
+          <span class="theme-meta">
+            <span class="theme-name" data-i18n="themeDimName">Soft Dim</span>
+            <span class="theme-desc" data-i18n="themeDimDesc">Gentle contrast for eye comfort</span>
+          </span>
+          <span class="theme-check" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="theme-card" role="radio" aria-checked="false" tabindex="-1" data-theme="oled">
+          <span class="theme-swatch theme-swatch-oled" aria-hidden="true"></span>
+          <span class="theme-meta">
+            <span class="theme-name" data-i18n="themeOledName">OLED Black</span>
+            <span class="theme-desc" data-i18n="themeOledDesc">Pure black for OLED displays</span>
+          </span>
+          <span class="theme-check" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="comfort-label">
+      <div class="section-head">
+        <span id="comfort-label" class="section-label" data-i18n="sectionComfort">Comfort Options</span>
+      </div>
+      <div class="toggle-list">
+        <label class="toggle-row" for="toggle-dim-media">
+          <span class="toggle-meta">
+            <span class="toggle-title" data-i18n="optDimMediaTitle">Dim thumbnail covers</span>
+            <span class="toggle-desc" data-i18n="optDimMediaDesc">Softens cover images without affecting video</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="toggle-dim-media" class="switch-input" role="switch" />
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="toggle-quick-toggle">
+          <span class="toggle-meta">
+            <span class="toggle-title" data-i18n="optQuickToggleTitle">Header quick toggle</span>
+            <span class="toggle-desc" data-i18n="optQuickToggleDesc">Show dark/light button on BiliBili.tv bar</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="toggle-quick-toggle" class="switch-input" role="switch" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <div class="lang-row">
+      <span id="lang-label" class="lang-label" data-i18n="sectionLanguage">Language</span>
+      <div id="lang-group" class="lang-pills" role="radiogroup" aria-labelledby="lang-label">
+        <button type="button" class="lang-btn" role="radio" aria-checked="true" tabindex="0" data-lang="auto" data-i18n="langAuto">Auto</button>
+        <button type="button" class="lang-btn" role="radio" aria-checked="false" tabindex="-1" data-lang="en" data-i18n="langEn">EN</button>
+        <button type="button" class="lang-btn" role="radio" aria-checked="false" tabindex="-1" data-lang="th" data-i18n="langTh">ไทย</button>
+      </div>
+    </div>
+
+    <footer class="popup-footer">
+      <div class="shortcut-badge">
+        <span class="shortcut-label" data-i18n="shortcutLabel">Page shortcut</span>
+        <span class="shortcut-keys">
+          <kbd>Alt</kbd><span class="kbd-plus">+</span><kbd>Shift</kbd><span class="kbd-plus">+</span><kbd>D</kbd>
+        </span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="btn-reset" class="btn-reset" data-i18n="btnReset">Reset</button>
+        <span id="toast" class="toast" role="status" aria-live="polite"></span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="shared/config.js"></script>
+  <script src="shared/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Built store release packages (published via GitHub Releases)
+dist/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+node_modules/

@@ -1,0 +1,119 @@
+{
+  "extName": {
+    "message": "BiliBili Dark Mode"
+  },
+  "extShortName": {
+    "message": "BiliBiliDark"
+  },
+  "extDescription": {
+    "message": "โหมดมืด (Dark Mode) สำหรับ BiliBili.tv ปรับได้ 3 ธีม ลดแสงวาบ พร้อมคงสีวิดีโอต้นฉบับครบถ้วน"
+  },
+  "popupTitle": {
+    "message": "BiliBili Dark Mode"
+  },
+  "statusOn": {
+    "message": "เปิดอยู่"
+  },
+  "statusAutoDark": {
+    "message": "ตามระบบ (มืด)"
+  },
+  "statusAutoLight": {
+    "message": "ตามระบบ (สว่าง)"
+  },
+  "statusOff": {
+    "message": "ปิดอยู่"
+  },
+  "sectionMode": {
+    "message": "โหมดการทำงาน"
+  },
+  "modeOn": {
+    "message": "เปิดตลอด"
+  },
+  "modeAuto": {
+    "message": "ตามระบบ"
+  },
+  "modeOff": {
+    "message": "ปิด"
+  },
+  "sectionTheme": {
+    "message": "สไตล์ธีมมืด"
+  },
+  "themeHintOff": {
+    "message": "เปิดโหมดมืดเพื่อใช้งาน"
+  },
+  "themeHintAutoLight": {
+    "message": "ระบบกำลังใช้โหมดสว่าง"
+  },
+  "themeMidnightName": {
+    "message": "Midnight"
+  },
+  "themeMidnightDesc": {
+    "message": "ดำเทาเข้ม — ค่าเริ่มต้น"
+  },
+  "themeDimName": {
+    "message": "Soft Dim"
+  },
+  "themeDimDesc": {
+    "message": "นุ่มนวลถนอมสายตา"
+  },
+  "themeOledName": {
+    "message": "OLED Black"
+  },
+  "themeOledDesc": {
+    "message": "ดำสนิทประหยัดจอ"
+  },
+  "sectionComfort": {
+    "message": "ตัวเลือกเสริม"
+  },
+  "optDimMediaTitle": {
+    "message": "ลดความสว่างภาพปก"
+  },
+  "optDimMediaDesc": {
+    "message": "ลดแสงรูปหน้าปกโดยไม่กระทบสีวิดีโอ"
+  },
+  "optQuickToggleTitle": {
+    "message": "ปุ่มสลับโหมดบนแถบหัวเว็บ"
+  },
+  "optQuickToggleDesc": {
+    "message": "แสดงปุ่มสลับโหมดมืด/สว่างบนแถบด้านบน"
+  },
+  "sectionLanguage": {
+    "message": "ภาษา"
+  },
+  "langAuto": {
+    "message": "อัตโนมัติ"
+  },
+  "langEn": {
+    "message": "EN"
+  },
+  "langTh": {
+    "message": "ไทย"
+  },
+  "shortcutLabel": {
+    "message": "คีย์ลัดบนเว็บ"
+  },
+  "btnReset": {
+    "message": "รีเซ็ตค่าเริ่มต้น"
+  },
+  "toastSaved": {
+    "message": "บันทึกแล้ว"
+  },
+  "toastReset": {
+    "message": "รีเซ็ตเป็นค่าเริ่มต้นแล้ว"
+  },
+  "toastLoadError": {
+    "message": "โหลดการตั้งค่าไม่สำเร็จ ใช้ค่าเริ่มต้น"
+  },
+  "toastSaveError": {
+    "message": "บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง"
+  },
+  "headerToggleToLight": {
+    "message": "สลับเป็นโหมดสว่าง (Alt+Shift+D)"
+  },
+  "headerToggleToDark": {
+    "message": "สลับเป็นโหมดมืด (Alt+Shift+D)"
+  },
+  "headerToggleAria": {
+    "message": "สลับโหมดมืด/สว่าง (Alt+Shift+D)"
+  }
+}

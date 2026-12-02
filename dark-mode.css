@@ -1,0 +1,1083 @@
+/* ==========================================================================
+   BiliBili Dark Mode (bilibili.tv)
+   Scoped strictly under html[data-bdm-active="true"] (except toggle button).
+   Never applies global filter: invert() to root, images, video, or player.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Theme Custom Properties (Midnight / Dim / OLED)
+   -------------------------------------------------------------------------- */
+html[data-bdm-active="true"],
+html[data-bdm-active="true"][data-bdm-theme="midnight"] {
+  --bdm-bg-base: #121418;
+  --bdm-bg-grey: #16181e;
+  --bdm-bg-surface: #1b1e25;
+  --bdm-bg-elevated: #232731;
+  --bdm-bg-hover: rgba(255, 255, 255, 0.08);
+  --bdm-bg-input: #222630;
+  --bdm-bg-input-focus: #292e3a;
+  --bdm-bg-chip: #252934;
+  --bdm-border: rgba(255, 255, 255, 0.09);
+  --bdm-border-strong: rgba(255, 255, 255, 0.16);
+  --bdm-text-primary: #eef1f6;
+  --bdm-text-secondary: #a8b0be;
+  --bdm-text-muted: #929bac;
+  --bdm-accent: #06b6f2;
+  --bdm-accent-blue: #4c93ff;
+  --bdm-accent-soft: rgba(6, 182, 242, 0.14);
+  --bdm-skeleton: #252934;
+  --bdm-skeleton-hi: #2f3542;
+  --bdm-scrollbar-thumb: #353b4a;
+  --bdm-scrollbar-thumb-hover: #4b5367;
+  --bdm-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+html[data-bdm-active="true"][data-bdm-theme="dim"] {
+  --bdm-bg-base: #1a1d24;
+  --bdm-bg-grey: #1e222b;
+  --bdm-bg-surface: #242934;
+  --bdm-bg-elevated: #2d3340;
+  --bdm-bg-hover: rgba(255, 255, 255, 0.08);
+  --bdm-bg-input: #2a303d;
+  --bdm-bg-input-focus: #323948;
+  --bdm-bg-chip: #2e3442;
+  --bdm-border: rgba(255, 255, 255, 0.1);
+  --bdm-border-strong: rgba(255, 255, 255, 0.18);
+  --bdm-text-primary: #e8ecf3;
+  --bdm-text-secondary: #aab3c2;
+  --bdm-text-muted: #9fa9bb;
+  --bdm-accent: #4c93ff;
+  --bdm-accent-blue: #5c9eff;
+  --bdm-accent-soft: rgba(76, 147, 255, 0.16);
+  --bdm-skeleton: #2d3340;
+  --bdm-skeleton-hi: #384050;
+  --bdm-scrollbar-thumb: #3e4656;
+  --bdm-scrollbar-thumb-hover: #545f73;
+  --bdm-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+html[data-bdm-active="true"][data-bdm-theme="oled"] {
+  --bdm-bg-base: #000000;
+  --bdm-bg-grey: #050608;
+  --bdm-bg-surface: #0d0f13;
+  --bdm-bg-elevated: #161920;
+  --bdm-bg-hover: rgba(255, 255, 255, 0.1);
+  --bdm-bg-input: #14171e;
+  --bdm-bg-input-focus: #1c202a;
+  --bdm-bg-chip: #171a22;
+  --bdm-border: rgba(255, 255, 255, 0.12);
+  --bdm-border-strong: rgba(255, 255, 255, 0.22);
+  --bdm-text-primary: #f2f5fa;
+  --bdm-text-secondary: #adb5c4;
+  --bdm-text-muted: #7c8596;
+  --bdm-accent: #06b6f2;
+  --bdm-accent-blue: #5298ff;
+  --bdm-accent-soft: rgba(6, 182, 242, 0.16);
+  --bdm-skeleton: #14171e;
+  --bdm-skeleton-hi: #212630;
+  --bdm-scrollbar-thumb: #262b36;
+  --bdm-scrollbar-thumb-hover: #3a4152;
+  --bdm-shadow: 0 10px 32px rgba(0, 0, 0, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   1. Root, Layout & Footer (high specificity to beat html.night-mode [data-v-*])
+   -------------------------------------------------------------------------- */
+html:root[data-bdm-active="true"][data-bdm-theme] {
+  color-scheme: dark !important;
+  background-color: var(--bdm-bg-base) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] body,
+html:root[data-bdm-active="true"][data-bdm-theme] #app,
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-web,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout-solid,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout__body,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout__content,
+html:root[data-bdm-active="true"][data-bdm-theme] .max-container,
+html:root[data-bdm-active="true"][data-bdm-theme] .home,
+html:root[data-bdm-active="true"][data-bdm-theme] .ugc,
+html:root[data-bdm-active="true"][data-bdm-theme] .video-play {
+  background-color: var(--bdm-bg-base) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .layout-grey {
+  background-color: var(--bdm-bg-grey) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .layout-grey .layout__body,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout-grey .layout__content,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout-grey .max-container,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout-grey .home,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout-grey .ugc,
+html:root[data-bdm-active="true"][data-bdm-theme] .layout-grey .video-play {
+  background-color: var(--bdm-bg-grey) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] hr {
+  border-color: var(--bdm-border) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] footer,
+html:root[data-bdm-active="true"][data-bdm-theme] .footer__container,
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-footer {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-text-secondary) !important;
+  border-top: 1px solid var(--bdm-border) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .footer__container a,
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-footer a {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .footer__container a:hover,
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-footer a:hover {
+  color: var(--bdm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header / Navbar
+   -------------------------------------------------------------------------- */
+html:root[data-bdm-active="true"][data-bdm-theme] header.bstar-header {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-text-primary) !important;
+  border-bottom: 1px solid var(--bdm-border) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-header__inner {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-text-primary) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__left-menu,
+html[data-bdm-active="true"] .bstar-header__action {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__left-menu svg,
+html[data-bdm-active="true"] .bstar-header__action svg {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__left-menu:hover,
+html[data-bdm-active="true"] .bstar-header__action:hover {
+  background-color: var(--bdm-bg-hover) !important;
+}
+
+/* Search Bar */
+html[data-bdm-active="true"] .bstar-header-search {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-bar {
+  background-color: var(--bdm-bg-input) !important;
+  border: 1px solid var(--bdm-border) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-bar:focus-within,
+html[data-bdm-active="true"] .bstar-header-search-bar--focus {
+  background-color: var(--bdm-bg-input-focus) !important;
+  border-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-bar__input,
+html[data-bdm-active="true"] .bstar-header-search-bar__input input {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+  caret-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-bar__input::placeholder,
+html[data-bdm-active="true"] .bstar-header-search-bar__input input::placeholder {
+  color: var(--bdm-text-muted) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-bar__btn button {
+  background-color: transparent !important;
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-bar__btn button:hover {
+  color: var(--bdm-accent) !important;
+}
+
+/* Search Suggestion / History Popups */
+html[data-bdm-active="true"] .bstar-header-search__popup,
+html[data-bdm-active="true"] .bstar-header-search-panel,
+html[data-bdm-active="true"] .search-suggest,
+html[data-bdm-active="true"] .search-history {
+  background-color: var(--bdm-bg-elevated) !important;
+  color: var(--bdm-text-primary) !important;
+  border: 1px solid var(--bdm-border-strong) !important;
+  box-shadow: var(--bdm-shadow) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-recommend,
+html[data-bdm-active="true"] .bstar-header-search-top {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-top__title {
+  color: var(--bdm-text-secondary) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-top-card {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-top-card:hover {
+  background-color: var(--bdm-bg-hover) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-top-card__title {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search-top-card__desc {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search__popup a,
+html[data-bdm-active="true"] .bstar-header-search-panel a,
+html[data-bdm-active="true"] .search-suggest a,
+html[data-bdm-active="true"] .search-history a,
+html[data-bdm-active="true"] .bstar-header-search__popup li,
+html[data-bdm-active="true"] .bstar-header-search-panel li,
+html[data-bdm-active="true"] .search-suggest li,
+html[data-bdm-active="true"] .search-history li {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-search__popup li:hover,
+html[data-bdm-active="true"] .bstar-header-search-panel li:hover,
+html[data-bdm-active="true"] .search-suggest li:hover,
+html[data-bdm-active="true"] .search-history li:hover {
+  background-color: var(--bdm-bg-hover) !important;
+}
+
+/* Header Download Button */
+html[data-bdm-active="true"] .bstar-header__download-btn {
+  background-color: var(--bdm-bg-chip) !important;
+  color: var(--bdm-text-primary) !important;
+  border: 1px solid var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__download-btn:hover {
+  background-color: var(--bdm-bg-elevated) !important;
+  border-color: var(--bdm-border-strong) !important;
+}
+
+/* Header Login Button (high-contrast light pill on dark header) */
+html[data-bdm-active="true"] .bstar-header-user__btn,
+html[data-bdm-active="true"] .bstar-header__login-btn,
+html[data-bdm-active="true"] .bstar-header__user-login,
+html[data-bdm-active="true"] .bstar-header__actions .bstar-button--color-black {
+  background-color: #eef2f7 !important;
+  color: #11141a !important;
+  border-color: transparent !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-user__btn:hover,
+html[data-bdm-active="true"] .bstar-header__login-btn:hover,
+html[data-bdm-active="true"] .bstar-header__user-login:hover,
+html[data-bdm-active="true"] .bstar-header__actions .bstar-button--color-black:hover {
+  background-color: #ffffff !important;
+  color: #0b0d12 !important;
+}
+
+/* Header Floating Dropdowns, Login Panel & Feedback Menu */
+html[data-bdm-active="true"] .bstar-header__dropdown-content a,
+html[data-bdm-active="true"] .bstar-header-login-panel a,
+html[data-bdm-active="true"] .bstar-header__dropdown-menu a {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-login-panel__title {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-login-panel .info-tip {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header-login-panel__footer-link {
+  color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__list-item,
+html[data-bdm-active="true"] .feedback-list__item {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__list-item:hover,
+html[data-bdm-active="true"] .feedback-list__item:hover,
+html[data-bdm-active="true"] .bstar-header__dropdown-menu li:hover,
+html[data-bdm-active="true"] .bstar-header__dropdown-content li:hover {
+  background-color: var(--bdm-bg-hover) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__list-item-text {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__list-item-icon {
+  color: var(--bdm-text-secondary) !important;
+}
+
+/* Preserve Brand Logo & Pink Premium Benefits Button */
+html[data-bdm-active="true"] .bstar-header__left-logo img,
+html[data-bdm-active="true"] .bstar-header__benefits-button {
+  filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Left Navigation Sidebar (high specificity to beat html.night-mode [data-v-*])
+   -------------------------------------------------------------------------- */
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar,
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar--mobile {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar:not(.bstar-sidebar--mobile):not(.bstar-sidebar--collapsed),
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar.bstar-sidebar--toggle {
+  border-right: 1px solid var(--bdm-border) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar--collapsed:not(.bstar-sidebar--toggle) {
+  border-right: none !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar--mobile {
+  border-right: none !important;
+  border-top: 1px solid var(--bdm-border) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__header {
+  background-color: var(--bdm-bg-surface) !important;
+  border-bottom: 1px solid var(--bdm-border) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__link {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__link svg {
+  color: inherit !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__item:hover {
+  background-color: var(--bdm-bg-hover) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__item:hover .bstar-sidebar__link {
+  color: var(--bdm-text-primary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__item.active {
+  background-color: var(--bdm-accent-soft) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__item.active .bstar-sidebar__link {
+  color: var(--bdm-accent) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__followings-title {
+  color: var(--bdm-text-muted) !important;
+  border-top-color: var(--bdm-border) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__followings-item > p {
+  color: var(--bdm-text-primary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__followings-item:hover {
+  background-color: var(--bdm-bg-hover) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__followings-tips {
+  color: var(--bdm-text-muted) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__followings-more {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__followings-more:hover {
+  color: var(--bdm-accent) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__footer {
+  border-top-color: var(--bdm-border) !important;
+  color: var(--bdm-text-muted) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__footer a,
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__footer > span {
+  color: var(--bdm-text-muted) !important;
+}
+
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__footer a:hover {
+  color: var(--bdm-text-secondary) !important;
+}
+
+/* Preserve Sidebar Logo & Live Badge */
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__logo img,
+html:root[data-bdm-active="true"][data-bdm-theme] .bstar-sidebar__followings-live {
+  filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Video Player Protection & Interactive / Danmaku Bar
+   -------------------------------------------------------------------------- */
+html[data-bdm-active="true"] #bilibiliPlayer,
+html[data-bdm-active="true"] .bstar-player,
+html[data-bdm-active="true"] .bstar-player__main,
+html[data-bdm-active="true"] .player-mobile,
+html[data-bdm-active="true"] #bilibiliPlayer video,
+html[data-bdm-active="true"] #bilibiliPlayer canvas,
+html[data-bdm-active="true"] video,
+html[data-bdm-active="true"] canvas,
+html[data-bdm-active="true"] .player-mobile-subtitle,
+html[data-bdm-active="true"] .player-mobile-ass-subtitle {
+  filter: none !important;
+}
+
+html[data-bdm-active="true"] section.interactive {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-text-primary) !important;
+  border-bottom: 1px solid var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .interactive__btn {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .interactive__btn:hover {
+  color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .interactive__btn.active {
+  color: var(--bdm-accent-blue) !important;
+}
+
+html[data-bdm-active="true"] .bstar-danmaku-bar__main {
+  background-color: var(--bdm-bg-input) !important;
+  border: 1px solid var(--bdm-border) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-danmaku-bar__main:focus-within {
+  background-color: var(--bdm-bg-input-focus) !important;
+  border-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .bstar-danmaku-bar__main input {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+  caret-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .bstar-danmaku-bar__main input::placeholder {
+  color: var(--bdm-text-muted) !important;
+}
+
+/* Targeted Monochrome Dark Icon Inversions (NEVER on active/hover states or native night pages) */
+html[data-bdm-active="true"]:not([data-bdm-native-night="true"]) img.bstar-danmaku__icon:not(.active):not([class*="active"]):not(:hover) {
+  filter: invert(0.88) brightness(1.1) !important;
+}
+
+html[data-bdm-active="true"]:not([data-bdm-native-night="true"]) .interactive__like:not(.active):not([class*="active"]):not(:hover)::before,
+html[data-bdm-active="true"]:not([data-bdm-native-night="true"]) .interactive__fav:not(.active):not([class*="active"]):not(:hover)::before,
+html[data-bdm-active="true"]:not([data-bdm-native-night="true"]) .interactive__share:not(.active):not([class*="active"]):not(:hover)::before,
+html[data-bdm-active="true"]:not([data-bdm-native-night="true"]) .feedback-entry__icon--more:not(.active):not([class*="active"]):not(:hover),
+html[data-bdm-active="true"]:not([data-bdm-native-night="true"]) .recommends__more:not(.active):not([class*="active"]):not(:hover)::after,
+html[data-bdm-active="true"]:not([data-bdm-native-night="true"]) .ugc__anime:not(.active):not([class*="active"]):not(:hover)::after {
+  filter: invert(0.88) brightness(1.05) !important;
+}
+
+html[data-bdm-active="true"] .interactive__like.active::before,
+html[data-bdm-active="true"] .interactive__fav.active::before,
+html[data-bdm-active="true"] .interactive__share.active::before,
+html[data-bdm-active="true"] .interactive__like:hover::before,
+html[data-bdm-active="true"] .interactive__fav:hover::before,
+html[data-bdm-active="true"] .interactive__share:hover::before {
+  filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Video Metadata, Uploader & Breadcrumb
+   -------------------------------------------------------------------------- */
+html[data-bdm-active="true"] .bstar-meta,
+html[data-bdm-active="true"] .bstar-meta__main {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .bstar-meta__title {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-meta__tips,
+html[data-bdm-active="true"] .bstar-meta-text,
+html[data-bdm-active="true"] .bstar-meta__desc {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-meta__tag {
+  background-color: var(--bdm-bg-chip) !important;
+  color: var(--bdm-text-secondary) !important;
+  border: 1px solid var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .bstar-meta__tag:hover {
+  background-color: var(--bdm-bg-elevated) !important;
+  color: var(--bdm-accent) !important;
+  border-color: var(--bdm-border-strong) !important;
+}
+
+html[data-bdm-active="true"] .bstar-meta-up-follow {
+  background-color: var(--bdm-bg-surface) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .bstar-meta-up-follow__nickName {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-meta-up-follow__detail {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .breadcrumb,
+html[data-bdm-active="true"] .breadcrumb__item,
+html[data-bdm-active="true"] .breadcrumb__item-text {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .breadcrumb__item-link {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .breadcrumb__item-link:hover {
+  color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .breadcrumb__separator {
+  color: var(--bdm-text-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Right Sidebar: Playlist Panel & Recommended Videos
+   -------------------------------------------------------------------------- */
+html[data-bdm-active="true"] #playlist_show.playlist,
+html[data-bdm-active="true"] .playlist {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-text-primary) !important;
+  border: 1px solid var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .playlist-top {
+  background-color: var(--bdm-bg-elevated) !important;
+  color: var(--bdm-text-primary) !important;
+  border-bottom: 1px solid var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .playlist-title {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .playlist-title-sub {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .playlist-centent {
+  background-color: var(--bdm-bg-surface) !important;
+}
+
+html[data-bdm-active="true"] .playlist-card {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .playlist-card:hover {
+  background-color: var(--bdm-bg-hover) !important;
+}
+
+html[data-bdm-active="true"] .playlist-card.active {
+  background-color: var(--bdm-accent-soft) !important;
+}
+
+html[data-bdm-active="true"] .playlist-card-num {
+  color: var(--bdm-text-muted) !important;
+}
+
+html[data-bdm-active="true"] .playlist-card.active .playlist-card-num {
+  color: var(--bdm-accent) !important;
+}
+
+/* Recommended Videos & Tabs */
+html[data-bdm-active="true"] .recommends {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .section-title__text {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-tab__item {
+  background-color: var(--bdm-bg-chip) !important;
+  color: var(--bdm-text-secondary) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .bstar-tab__item:hover {
+  background-color: var(--bdm-bg-elevated) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-tab__item.active {
+  background-color: var(--bdm-accent-soft) !important;
+  color: var(--bdm-accent) !important;
+  border-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .bstar-video-card {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-video-card__title-text {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-video-card:hover .bstar-video-card__title-text {
+  color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .bstar-video-card__nickname,
+html[data-bdm-active="true"] .bstar-video-card__text-desc,
+html[data-bdm-active="true"] .bstar-video-card__desc {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-video-card__cover-wrap {
+  background-color: var(--bdm-bg-elevated) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Comments Section
+   -------------------------------------------------------------------------- */
+html[data-bdm-active="true"] .comment-wrap {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .comment-wrap__total {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .comment-send {
+  background-color: transparent !important;
+}
+
+html[data-bdm-active="true"] .comment-send__textarea {
+  background-color: var(--bdm-bg-input) !important;
+  border-color: var(--bdm-border) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .comment-send__textarea__inner {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .comment-send__textarea textarea {
+  background-color: var(--bdm-bg-input) !important;
+  color: var(--bdm-text-primary) !important;
+  border-color: var(--bdm-border) !important;
+  caret-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .comment-send__textarea textarea:focus {
+  background-color: var(--bdm-bg-input-focus) !important;
+  border-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .comment-send__textarea textarea::placeholder {
+  color: var(--bdm-text-muted) !important;
+}
+
+html[data-bdm-active="true"] .comment-send__btn--disable {
+  background-color: var(--bdm-bg-chip) !important;
+  color: var(--bdm-text-muted) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .comment-list {
+  background-color: transparent !important;
+}
+
+html[data-bdm-active="true"] .comment-list__tips {
+  color: var(--bdm-text-muted) !important;
+}
+
+html[data-bdm-active="true"] .comment-item {
+  border-bottom-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .comment-item__user {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .comment-item__content {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .comment-item__time,
+html[data-bdm-active="true"] .comment-item__actions {
+  color: var(--bdm-text-muted) !important;
+}
+
+html[data-bdm-active="true"] .comment-item__actions button:hover,
+html[data-bdm-active="true"] .comment-item__actions a:hover {
+  color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .comment-reply,
+html[data-bdm-active="true"] .sub-comment,
+html[data-bdm-active="true"] .reply-item {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-text-primary) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .comment-more {
+  color: var(--bdm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Homepage, Anime Timeline, Search, OGV/Anime Play, Space/Channel, Category
+   -------------------------------------------------------------------------- */
+html[data-bdm-active="true"] .anime-timeline {
+  background-color: transparent !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .scroll-container__item {
+  background-color: var(--bdm-bg-chip) !important;
+  color: var(--bdm-text-secondary) !important;
+  border: 1px solid var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .scroll-container__item:hover {
+  background-color: var(--bdm-bg-elevated) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .scroll-container__item--active {
+  background-color: var(--bdm-accent-soft) !important;
+  color: var(--bdm-accent) !important;
+  border-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .scroll-container__left {
+  background: linear-gradient(270deg, transparent, var(--bdm-bg-base) 40%) !important;
+}
+
+html[data-bdm-active="true"] .scroll-container__right {
+  background: linear-gradient(90deg, transparent, var(--bdm-bg-base) 40%) !important;
+}
+
+html[data-bdm-active="true"] .layout-grey .scroll-container__left {
+  background: linear-gradient(270deg, transparent, var(--bdm-bg-grey) 40%) !important;
+}
+
+html[data-bdm-active="true"] .layout-grey .scroll-container__right {
+  background: linear-gradient(90deg, transparent, var(--bdm-bg-grey) 40%) !important;
+}
+
+html[data-bdm-active="true"] .scroll-wrap__btn {
+  background-color: var(--bdm-bg-elevated) !important;
+  color: var(--bdm-text-primary) !important;
+  border: 1px solid var(--bdm-border-strong) !important;
+  box-shadow: var(--bdm-shadow) !important;
+}
+
+html[data-bdm-active="true"] .scroll-wrap__btn:hover {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-accent) !important;
+  border-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .scroll-wrap__btn svg {
+  color: currentColor !important;
+}
+
+html[data-bdm-active="true"] .section__header {
+  color: var(--bdm-text-primary) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .section__more {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .section__more:hover {
+  color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .ogv-episode {
+  background-color: var(--bdm-bg-surface) !important;
+  border-color: var(--bdm-border) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .ep-item {
+  background-color: var(--bdm-bg-chip) !important;
+  color: var(--bdm-text-primary) !important;
+  border: 1px solid var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .ep-item:hover {
+  background-color: var(--bdm-bg-elevated) !important;
+  border-color: var(--bdm-border-strong) !important;
+}
+
+html[data-bdm-active="true"] .ep-item.active {
+  background-color: var(--bdm-accent-soft) !important;
+  color: var(--bdm-accent) !important;
+  border-color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] .search-page {
+  background-color: var(--bdm-bg-base) !important;
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .search-filter,
+html[data-bdm-active="true"] .space-header,
+html[data-bdm-active="true"] .space-nav,
+html[data-bdm-active="true"] .category-tab {
+  background-color: var(--bdm-bg-surface) !important;
+  color: var(--bdm-text-primary) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .search-filter a,
+html[data-bdm-active="true"] .space-nav a,
+html[data-bdm-active="true"] .category-tab a,
+html[data-bdm-active="true"] .category-tab button {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .search-filter .active,
+html[data-bdm-active="true"] .space-nav .active,
+html[data-bdm-active="true"] .category-tab .active {
+  color: var(--bdm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Loading Skeletons (explicit leaf bones only; wrappers remain transparent)
+   -------------------------------------------------------------------------- */
+html[data-bdm-active="true"] .bstar-video-card-skeleton__cover,
+html[data-bdm-active="true"] .bstar-video-card-skeleton__avatar,
+html[data-bdm-active="true"] .bstar-video-card-skeleton__text,
+html[data-bdm-active="true"] .anime-timeline__title-skeleton--more,
+html[data-bdm-active="true"] .anime-timeline__title-skeleton--calendar,
+html[data-bdm-active="true"] .bstar-skeleton__item {
+  background-color: var(--bdm-skeleton) !important;
+  background-image: linear-gradient(
+    90deg,
+    var(--bdm-skeleton) 25%,
+    var(--bdm-skeleton-hi) 50%,
+    var(--bdm-skeleton) 75%
+  ) !important;
+  border-color: var(--bdm-border) !important;
+}
+
+html[data-bdm-active="true"] .bstar-video-card-skeleton,
+html[data-bdm-active="true"] .bstar-video-card-skeleton__info,
+html[data-bdm-active="true"] .bstar-video-card-skeleton__text-warp {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Floating Surfaces, Cookie Banner & Scoped Scrollbars
+   -------------------------------------------------------------------------- */
+html[data-bdm-active="true"] .bstar-cookie-info {
+  background-color: var(--bdm-bg-elevated) !important;
+  color: var(--bdm-text-primary) !important;
+  border-top: 1px solid var(--bdm-border) !important;
+  box-shadow: var(--bdm-shadow) !important;
+}
+
+html[data-bdm-active="true"] .bstar-cookie-info__title {
+  color: var(--bdm-text-primary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-cookie-info__desc {
+  color: var(--bdm-text-secondary) !important;
+}
+
+html[data-bdm-active="true"] .bstar-header__dropdown-content:not(#bilibiliPlayer *):not(.bstar-player *),
+html[data-bdm-active="true"] .bstar-header-login-panel:not(#bilibiliPlayer *):not(.bstar-player *),
+html[data-bdm-active="true"] .bstar-header__dropdown-menu:not(#bilibiliPlayer *):not(.bstar-player *),
+html[data-bdm-active="true"] .bstar-popper__content:not(#bilibiliPlayer *):not(.bstar-player *),
+html[data-bdm-active="true"] .feedback-list:not(.feedback-list--mobile):not(#bilibiliPlayer *):not(.bstar-player *),
+html[data-bdm-active="true"] .popover:not(#bilibiliPlayer *):not(.bstar-player *),
+html[data-bdm-active="true"] .bstar-modal__content:not(#bilibiliPlayer *):not(.bstar-player *),
+html[data-bdm-active="true"] .bstar-dialog__content:not(#bilibiliPlayer *):not(.bstar-player *) {
+  background-color: var(--bdm-bg-elevated) !important;
+  color: var(--bdm-text-primary) !important;
+  border: 1px solid var(--bdm-border-strong) !important;
+  box-shadow: var(--bdm-shadow) !important;
+}
+
+/* Custom Dark Scrollbars (root + playlist list only; no universal * override) */
+html[data-bdm-active="true"] {
+  scrollbar-color: var(--bdm-scrollbar-thumb) var(--bdm-bg-base);
+}
+
+html[data-bdm-active="true"]::-webkit-scrollbar,
+html[data-bdm-active="true"] .playlist .playlist-centent::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-bdm-active="true"]::-webkit-scrollbar-track,
+html[data-bdm-active="true"] .playlist .playlist-centent::-webkit-scrollbar-track {
+  background: var(--bdm-bg-base);
+}
+
+html[data-bdm-active="true"]::-webkit-scrollbar-thumb,
+html[data-bdm-active="true"] .playlist .playlist-centent::-webkit-scrollbar-thumb {
+  background-color: var(--bdm-scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--bdm-bg-base);
+}
+
+html[data-bdm-active="true"]::-webkit-scrollbar-thumb:hover,
+html[data-bdm-active="true"] .playlist .playlist-centent::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bdm-scrollbar-thumb-hover);
+}
+
+/* --------------------------------------------------------------------------
+   11. Optional Media Dimming (Strictly excludes player, video, canvas, logos)
+   -------------------------------------------------------------------------- */
+html:root[data-bdm-active="true"][data-bdm-theme][data-bdm-dim-media="false"] .dark-img {
+  filter: none !important;
+  will-change: auto !important;
+}
+
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .bstar-video-card__cover-wrap img,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .bstar-video-card__cover--normal img,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .play-page-banner--img {
+  filter: brightness(0.86) saturate(0.92) !important;
+  transition: filter 0.2s ease !important;
+}
+
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .bstar-video-card__cover-wrap:hover img,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .bstar-video-card__cover--normal:hover img,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .play-page-banner--img:hover {
+  filter: brightness(1) saturate(1) !important;
+}
+
+html[data-bdm-active="true"][data-bdm-dim-media="true"] #bilibiliPlayer,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] #bilibiliPlayer img,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .bstar-player,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .bstar-player img,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] video,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] canvas,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .bstar-header__left-logo img,
+html[data-bdm-active="true"][data-bdm-dim-media="true"] .bstar-sidebar__logo img {
+  filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. Injected Header Quick-Toggle Button (#bdm-header-toggle)
+       Works cleanly in light mode, native night mode, and extension dark mode.
+   -------------------------------------------------------------------------- */
+#bdm-header-toggle {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #262932;
+  background-color: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#bdm-header-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+#bdm-header-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #06b6f2;
+}
+
+#bdm-header-toggle:active {
+  transform: scale(0.93);
+}
+
+#bdm-header-toggle:focus-visible {
+  outline: 2px solid #06b6f2;
+  outline-offset: 2px;
+}
+
+html.night-mode #bdm-header-toggle {
+  color: #eef1f6;
+}
+
+html.night-mode #bdm-header-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #06b6f2;
+}
+
+html[data-bdm-active="true"] #bdm-header-toggle {
+  color: var(--bdm-text-primary) !important;
+  background-color: transparent !important;
+}
+
+html[data-bdm-active="true"] #bdm-header-toggle:hover {
+  background-color: var(--bdm-bg-hover) !important;
+  color: var(--bdm-accent) !important;
+}
+
+html[data-bdm-active="true"] #bdm-header-toggle:focus-visible {
+  outline: 2px solid var(--bdm-accent) !important;
+  outline-offset: 2px !important;
+}
